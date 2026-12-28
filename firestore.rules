@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Replace these two strings with the real Firebase Authentication UIDs
+    // for the Anand and Bibi Ji accounts before enabling the app.
+    function isOneOfTheTwo() {
+      return request.auth != null &&
+        request.auth.uid in ["POv9SPfhn9efKNNMT57eNqceqqS2", "lmtiGXtUbtSfUv4v2kuviGgFTp52"];
+    }
+    match /privateChat/ap/messages/{messageId} {
+      allow read: if isOneOfTheTwo();
+      allow create: if isOneOfTheTwo()
+        && request.resource.data.keys().hasOnly(["text", "uid", "sender", "createdAt"])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 2000;
+      allow update, delete: if false;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "AP Chat - Anand & Bibi Ji",
+  "short_name": "AP Chat",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff5fa",
+  "theme_color": "#fce7f3",
+  "description": "A private two-person chat space.",
+  "icons": []
+}
